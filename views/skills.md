@@ -13,7 +13,7 @@
 | 后端 / 事务 / 回滚边界 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) → [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-payment.md) |
 | 后端 / 外部对接 / 可靠任务 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) |
 | 后端 / 外部对接 / 通知幂等 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-payment.md) |
-| 后端 / 并发控制 / 唯一性 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) |
+| 后端 / 并发控制 / 唯一性 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) → [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
 | 后端 / 并发控制 / 条件更新 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) → [写过片段](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-payment.md) |
 | 后端 / 技术选型 / 任务调度 |  | [听过讲解](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) |
 | 后端 / 数据建模 / 表与基数 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-payment.md) → [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
@@ -43,6 +43,7 @@
 
 | 日期 | 练习 | 项目 | 技术 | 本人表现 | 跨项目验证 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-18 | [支付单和渠道交易的基数](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) | 家服项目 | 关系数据库 | 推演 | - |
 | 2026-12-18 | [抽奖扣库存与发放任务](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) | 家服项目 | MySQL | 推演 | - |
 
 ## 后端 / 并发控制 / 条件更新
