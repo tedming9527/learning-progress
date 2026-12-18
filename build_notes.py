@@ -15,10 +15,10 @@ for folder, category in categories.items():
         body = file.read_text(encoding="utf-8")
         title = body.splitlines()[0].removeprefix("# ")
         number, label = title.split(" · ",1)
-        quote = next(x[2:] for x in body.splitlines() if x.startswith("> "))
+        quote = [x[2:] for x in body.splitlines() if x.startswith("> ")]
         day = date.fromisoformat(next(x[10:-4] for x in body.splitlines() if x.startswith("<!-- date ")))
         path = file.relative_to(root).with_suffix("").as_posix()
-        entry = (int(number),category,escape(label),escape(quote),path,day,"data-lab" in body)
+        entry = (int(number),category,escape(label),quote,path,day,"data-lab" in body)
         clean = re.sub(r"<!--.*?-->|<[^>]*>|[|#>`*]", " ", body)
         search.append([title,path," ".join(clean.split())])
         notes.append(entry)
@@ -38,7 +38,7 @@ def write(name, content):
 def card(item):
     n,cat,label,q,path,day,lab = item
     badge = "<i>互动案例</i>" if lab else ""
-    return f'<a class="card" href="#/{path}"><span class="label"><span class="num">{n:03}　{cat}</span>{badge}</span><b>{label}</b><small>{q}</small></a>'
+    return f'<a class="card" href="#/{path}"><span class="label"><span class="num">{n:03}　{cat}</span>{badge}</span><b>{label}</b><small>{escape(q[0].replace("**",""))}</small></a>'
 
 def cards(items):
     return '<div class="grid">' + ''.join(map(card,items))+'</div>'
@@ -51,7 +51,7 @@ for cat in categories.values():
     for n,c,label,q,path,day,lab in notes:
         if c!=cat: continue
         side.append(f'- [{n:03}　{label}]({path}.md)')
-        quotes.append(f'<a href="#/{path}">{n:03} · {label}</a>\n\n> {q}')
+        quotes.append(f'<a href="#/{path}">{n:03} · {label}</a>\n\n' + '\n\n'.join('> '+line for line in q))
 write('search-index.js','window.notebookIndex = '+json.dumps(search,ensure_ascii=False)+';')
 write('_sidebar.md' ,'\n'.join(side))
 write('quotes.md','\n\n'.join(quotes))

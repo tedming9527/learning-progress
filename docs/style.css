@@ -35,3 +35,8 @@
   .sidebar{padding-top:64px}
   .markdown-section pre{padding:22px 14px 16px}
 }
+
+.markdown-section details{border:1px solid #bcded3;border-radius:12px;padding:14px 18px;margin:16px 0;background:#f5faf7}
+.markdown-section summary{cursor:pointer;font-weight:600;color:#12564c;line-height:1.65}
+.markdown-section details p:last-child{margin-bottom:0}
+.markdown-section blockquote+blockquote{margin-top:-12px}

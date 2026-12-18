@@ -8,6 +8,8 @@
 
 <div class="lab" data-lab="close"></div>
 
+<details><summary>把条件改为 status != 'PAID'，够了吗？</summary><p>假设订单在第 29 分钟由用户主动取消了。第 30 分钟任务执行时，CANCELLED 确实不等于 PAID。于是主动取消被改成超时关闭，库存还可能再释放一次。</p><p>改问「允许从哪个状态走到超时关闭？」如果答案只有 CREATED，就把它写进 WHERE。</p></details>
+
 ## 让数据库检查状态
 
 ```sql
