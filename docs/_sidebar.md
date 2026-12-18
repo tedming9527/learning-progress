@@ -1,0 +1,18 @@
+- [手记首页](./)
+- [语录索引](quotes.md)
+- [时间归档](archive.md)
+
+数据库与并发
+
+- [001　MySQL 行锁与 Redis 锁](concurrency/locks.md)
+- [002　便利店里的 MVCC 与锁](concurrency/mvcc.md)
+
+支付与订单
+
+- [003　支付单与交易流水](payments/model.md)
+- [004　重复通知与重复付款](payments/replay.md)
+
+工程选型
+
+- [005　关单任务与支付回调](engineering/close.md)
+- [006　互斥与幂等](engineering/report.md)

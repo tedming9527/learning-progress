@@ -1,5 +1,7 @@
 # 我的学习进度
 
+[后端手记 · 打开网页](https://tedming9527.github.io/learning-progress/) · [语录索引](https://tedming9527.github.io/learning-progress/#/quotes) · [时间归档](https://tedming9527.github.io/learning-progress/#/archive)
+
 [继续上次的课](CURRENT.md) · [能力与项目对照](views/skills.md) · [按技术看](views/technologies.md) · [按项目看](views/projects.md) · [学习路线](ROADMAP.md)
 
 **从不同项目练同一项能力，保留每次自己做到了哪一步。**
@@ -8,7 +10,7 @@
 
 ## 换电脑后
 
-用能读取这个私库的账号打开本仓库。第一次可以用 `gh repo clone tedming9527/learning-progress`，已有本地副本时先确认工作区状态，再用 `git pull --ff-only` 同步。也可以直接在 GitHub 阅读。
+这个仓库公开可读，写入使用个人账号。第一次可以用 `gh repo clone tedming9527/learning-progress`，已有本地副本时先确认工作区状态，再用 `git pull --ff-only` 同步。也可以直接在 GitHub 阅读。
 
 把下面一句话发给能读取本仓库的助手。
 
@@ -32,3 +34,9 @@
 - [学习背景](PROFILE.md) 只放长期偏好。[路线](ROADMAP.md) 说明学什么及怎样验收。
 - [当前课程](CURRENT.md) 只负责导航，每门课有独立的下一题。换课不清空其他断点。
 - [记录方法](AGENTS.md) 说明如何保存证据、更新索引和核对同步状态。GitHub 上直接阅读不需要安装脚本或服务。
+
+## 网页与分类归档
+
+GitHub Pages 从 main 的 docs 目录发布。站点使用 Docsify 4.13.1，静态资源和许可证保存在 docs/vendor，样式移除了外部字体依赖。网页收录整理过的案例，练习记录在本仓库单独阅读。
+
+在 docs 下的分类目录新增 Markdown。首行使用「# 编号 · 标题」，第一条引用为语录，文末按已有文章写日期注释。新增分类时同步更新 build_notes.py 的分类表。执行 `python3 build_notes.py` 生成首页、目录、语录、搜索和归档，再用 `python3 build_notes.py --check` 核对。预览可在仓库根目录执行 `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`。
