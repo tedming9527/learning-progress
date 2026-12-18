@@ -20,6 +20,9 @@
 | 2026-12-18 | [支付单和渠道交易的基数](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) | 后端 / 并发控制 / 条件更新 | SQL | 写过片段 | - |
 | 2026-12-18 | [支付单和渠道交易的基数](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) | 后端 / 技术选型 / 并发控制 | Redis、MySQL | 推演 | - |
 | 2026-12-18 | [支付单和渠道交易的基数](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) | 后端 / 系统设计 / 部署拓扑 | Redis、Kubernetes | 听过讲解 | - |
+| 2026-12-18 | [支付单和渠道交易的基数](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) | 后端 / 可观测性 / 监控范围 | Redis、日志 | 推演 | - |
+| 2026-12-18 | [支付单和渠道交易的基数](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) | 后端 / 异常处理 / 异常传播 | Java | 写过片段 | - |
+| 2026-12-18 | [支付单和渠道交易的基数](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) | 后端 / 外部对接 / 超时结果核实 | 支付接口 | 推演 | - |
 | 2026-12-18 | [支付防重与订单建模](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-payment.md) | 后端 / 数据建模 / 表与基数 | 关系数据库 | 推演 | - |
 | 2026-12-18 | [支付防重与订单建模](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-payment.md) | 后端 / 并发控制 / 条件更新 | SQL | 写过片段 | - |
 | 2026-12-18 | [支付防重与订单建模](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-payment.md) | 后端 / 事务 / 回滚边界 | Spring、关系数据库 | 推演 | - |

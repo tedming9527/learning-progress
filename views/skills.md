@@ -11,10 +11,13 @@
 | 能力 | Spring练习项目 | 家服项目 |
 | --- | --- | --- |
 | 后端 / 事务 / 回滚边界 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) → [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-payment.md) |
+| 后端 / 可观测性 / 监控范围 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
 | 后端 / 外部对接 / 可靠任务 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) |
+| 后端 / 外部对接 / 超时结果核实 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
 | 后端 / 外部对接 / 通知幂等 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-payment.md) → [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
 | 后端 / 并发控制 / 唯一性 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) → [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
 | 后端 / 并发控制 / 条件更新 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) → [写过片段](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-payment.md) → [写过片段](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
+| 后端 / 异常处理 / 异常传播 |  | [写过片段](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
 | 后端 / 技术选型 / 任务调度 |  | [听过讲解](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) |
 | 后端 / 技术选型 / 并发控制 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
 | 后端 / 数据建模 / 表与基数 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-payment.md) → [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
@@ -29,11 +32,23 @@
 | 2026-12-18 | [支付防重与订单建模](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-payment.md) | 家服项目 | Spring、关系数据库 | 推演 | - |
 | 2026-12-18 | [抽奖扣库存与发放任务](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) | 家服项目 | Spring、MySQL | 推演 | - |
 
+## 后端 / 可观测性 / 监控范围
+
+| 日期 | 练习 | 项目 | 技术 | 本人表现 | 跨项目验证 |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-18 | [支付单和渠道交易的基数](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) | 家服项目 | Redis、日志 | 推演 | - |
+
 ## 后端 / 外部对接 / 可靠任务
 
 | 日期 | 练习 | 项目 | 技术 | 本人表现 | 跨项目验证 |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-18 | [抽奖扣库存与发放任务](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) | 家服项目 | SQL、Spring | 推演 | - |
+
+## 后端 / 外部对接 / 超时结果核实
+
+| 日期 | 练习 | 项目 | 技术 | 本人表现 | 跨项目验证 |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-18 | [支付单和渠道交易的基数](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) | 家服项目 | 支付接口 | 推演 | - |
 
 ## 后端 / 外部对接 / 通知幂等
 
@@ -56,6 +71,12 @@
 | 2026-12-18 | [支付单和渠道交易的基数](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) | 家服项目 | SQL | 写过片段 | - |
 | 2026-12-18 | [支付防重与订单建模](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-payment.md) | 家服项目 | SQL | 写过片段 | - |
 | 2026-12-18 | [抽奖扣库存与发放任务](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) | 家服项目 | SQL、MySQL | 推演 | - |
+
+## 后端 / 异常处理 / 异常传播
+
+| 日期 | 练习 | 项目 | 技术 | 本人表现 | 跨项目验证 |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-18 | [支付单和渠道交易的基数](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) | 家服项目 | Java | 写过片段 | - |
 
 ## 后端 / 技术选型 / 任务调度
 
