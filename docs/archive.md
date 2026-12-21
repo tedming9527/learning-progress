@@ -2,6 +2,8 @@
 
 ## 2026 年 12 月
 
+<span class="num">12.21　工程选型</span>　<a href="#/engineering/status-zero">状态码应该避开 0 吗？</a>
+
 <span class="num">12.18　数据库与并发</span>　<a href="#/concurrency/locks">MySQL 行锁与 Redis 锁</a>
 
 <span class="num">12.18　数据库与并发</span>　<a href="#/concurrency/mvcc">便利店里的 MVCC 与锁</a>
