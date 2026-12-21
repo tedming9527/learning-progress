@@ -14,6 +14,7 @@
 | 后端 / 可观测性 / 监控范围 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
 | 后端 / 外部对接 / 可靠任务 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) |
 | 后端 / 外部对接 / 超时结果核实 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
+| 后端 / 外部对接 / 超时配置 |  | [听过讲解](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-21-OkHttp%E8%B6%85%E6%97%B6.md) |
 | 后端 / 外部对接 / 通知幂等 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-payment.md) → [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
 | 后端 / 并发控制 / 唯一性 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) → [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
 | 后端 / 并发控制 / 条件更新 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) → [写过片段](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-payment.md) → [写过片段](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
@@ -50,6 +51,12 @@
 | 日期 | 练习 | 项目 | 技术 | 本人表现 | 跨项目验证 |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-18 | [支付单和渠道交易的基数](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) | 家服项目 | 支付接口 | 推演 | - |
+
+## 后端 / 外部对接 / 超时配置
+
+| 日期 | 练习 | 项目 | 技术 | 本人表现 | 跨项目验证 |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-21 | [第 26 条 · OkHttp 超时机制](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-21-OkHttp%E8%B6%85%E6%97%B6.md) | 家服项目 | Java、OkHttp | 听过讲解 | - |
 
 ## 后端 / 外部对接 / 通知幂等
 
