@@ -24,3 +24,4 @@ Spring 属性配置
 
 - [010　同一个订单服务，四个端口谁生效？](engineering/spring-config.md)
 - [011　@Value 属性注入时机：为什么构造方法里读到 null？](engineering/constructor-injection.md)
+- [012　Spring Boot 怎么知道该找哪份配置文件？](engineering/config-files.md)
