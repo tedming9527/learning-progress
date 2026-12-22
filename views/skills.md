@@ -25,7 +25,7 @@
 | 后端 / 日期时间 / 自然日查询 |  | [写过片段](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
 | 后端 / 系统设计 / 交互时序 |  | [听过讲解](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-payment.md) |
 | 后端 / 系统设计 / 部署拓扑 |  | [听过讲解](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
-| 工程基础 / 依赖管理 / 版本来源 | [提示下实操](../evidence/Spring%E7%BB%83%E4%B9%A0%E9%A1%B9%E7%9B%AE/2026-12-01-maven.md) |  |
+| 工程基础 / 依赖管理 / 版本来源 | [提示下实操](../evidence/Spring%E7%BB%83%E4%B9%A0%E9%A1%B9%E7%9B%AE/2026-12-01-maven.md) → [推演](../evidence/Spring%E7%BB%83%E4%B9%A0%E9%A1%B9%E7%9B%AE/2026-12-22-01-maven.md) |  |
 
 ## 后端 / 事务 / 回滚边界
 
@@ -127,4 +127,5 @@
 
 | 日期 | 练习 | 项目 | 技术 | 本人表现 | 跨项目验证 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-22 | [回顾 Maven 属性覆盖与驱动版本](../evidence/Spring%E7%BB%83%E4%B9%A0%E9%A1%B9%E7%9B%AE/2026-12-22-01-maven.md) | Spring练习项目 | Maven | 推演 | - |
 | 2026-12-01 | [Maven 命令行属性覆盖](../evidence/Spring%E7%BB%83%E4%B9%A0%E9%A1%B9%E7%9B%AE/2026-12-01-maven.md) | Spring练习项目 | Maven | 提示下实操 | - |
