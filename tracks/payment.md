@@ -56,9 +56,29 @@ flowchart TD
 
 本人正确预测高优先级环境变量 abc 转换失败仍会抛异常，即使文件里有合法值 5000。
 
+本人选 B，正确判断仅在 refund() 内读取并转换 abc 时，首次调用才报错。
+
+本人选 A，正确判断非懒加载单例在构造方法中把 abc 转为整数会导致启动失败。
+
+本人正确判断 @Value 注入 Integer 时 abc 会导致启动失败，并解释已有值就不会使用默认值。
+
+本人初判类上的 @PropertySource 会让自定义文件 5000 优先于环境变量 8000。已提示它将文件加入共享 Environment，默认环境变量优先。
+
+提示优先级后，本人正确预测 application.yml 的 6000 覆盖 @PropertySource 的 5000，并追问排序原因。
+
+本人追问未标注的 PaymentService 参数为何能注入，已澄清单构造方法可省略 @Autowired，依赖仍需注册。
+
+本人推测字段注入前读成员会得到 null。已澄清未显式赋值的 Integer 字段在构造方法里为 null，注入成功后在 @PostConstruct 可读到配置值。导师验证见[参数解析案例](../docs/engineering/constructor-injection.md)。
+
+本人判断 application.yml 内的 spring.config.name 无法改变最初查找的文件名，理由是读取时已启动。已澄清启动仍在进行，文件基础名已选定。
+
 ## 下一题
 
-普通非懒加载单例中，若只在收到退款请求时调用 env.getProperty 转换 abc 为整数，启动与首次调用哪个阶段会报错？
+通过命令行传入 spring.config.name=order 和 spring.profiles.active=test，同目录只有 YAML 文件时，默认会找哪两份 .yml 文件？
+
+保留原题。两个 PaymentService 实现都已注册，无优先级或名称匹配，单个构造参数能否注入？
+
+随后回到构造方法循环依赖和超时校验。业务要求超时大于 0，仅用 @Value 注入 Integer 并保存，无其他校验。REFUND_TIMEOUT=-1 会使启动失败吗？
 
 ## 暂存的练习
 
