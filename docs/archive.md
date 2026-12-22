@@ -10,6 +10,8 @@
 
 <span class="num">12.22　Spring 属性配置</span>　<a href="#/engineering/config-files">Spring Boot 怎么知道该找哪份配置文件？</a>
 
+<span class="num">12.22　Spring 属性配置</span>　<a href="#/engineering/build-config">从 Maven 到 Spring Boot：打包写入 5000，启动为什么读到 8000？</a>
+
 <span class="num">12.21　工程选型</span>　<a href="#/engineering/status-zero">状态码应该避开 0 吗？</a>
 
 <span class="num">12.21　工程选型</span>　<a href="#/engineering/refund-diff">退款请求防重，选 Hash 还是 JaVers？</a>
