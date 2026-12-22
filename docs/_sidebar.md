@@ -19,5 +19,8 @@
 - [006　互斥与幂等](engineering/report.md)
 - [007　状态码应该避开 0 吗？](engineering/status-zero.md)
 - [008　退款请求防重，选 Hash 还是 JaVers？](engineering/refund-diff.md)
+
+Spring 属性配置
+
 - [010　同一个订单服务，四个端口谁生效？](engineering/spring-config.md)
-- [011　Spring 创建对象之前，怎么知道构造方法需要什么？](engineering/constructor-injection.md)
+- [011　@Value 属性注入时机：为什么构造方法里读到 null？](engineering/constructor-injection.md)

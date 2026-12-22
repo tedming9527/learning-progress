@@ -1,10 +1,54 @@
-# 011 · Spring 创建对象之前，怎么知道构造方法需要什么？
+# 011 · @Value 属性注入时机：为什么构造方法里读到 null？
 
-> 构造方法声明了我需要什么依赖，Spring 容器负责提供已经注册的依赖。
+## 同一个方法，为什么打印了两个值？
 
-退款服务需要两个参数，一个是超时时间，一个是支付服务。读这段代码时，最容易停在第二个参数上。它连注解都没有，Spring 怎么知道该传什么？再看两个一模一样的 `@Value`，它们会同时拿到值吗？
+启动时传入 `--refund.timeout=5000`。把读取配置的代码抽到 `printTimeout()` 里，构造方法和初始化回调各调用一次。
 
-## 先猜两行输出
+```java
+@Service
+class RefundService {
+    @Value("${refund.timeout:3000}")
+    private Integer timeout;
+
+    public RefundService() {
+        printTimeout();
+    }
+
+    private void printTimeout() {
+        System.out.println(timeout);
+    }
+
+    @PostConstruct
+    public void init() {
+        printTimeout();
+    }
+}
+```
+
+<details><summary>两次执行的是同一行代码。会先打印默认值 3000，再打印 5000 吗？</summary><p>第一次打印 null，第二次打印 5000。3000 是解析配置时找不到属性才用的默认值。构造方法执行时，字段注入还没发生，读到的是 Java 为 Integer 字段提供的初始值。</p></details>
+
+```text
+构造方法调用 printTimeout()   → null
+             ↓
+Spring 把 5000 写入 timeout
+             ↓
+@PostConstruct 调用同一方法  → 5000
+```
+
+> 调用方法不会改变依赖注入的时机，关键在于这个方法什么时候被调用。
+
+再改一个条件。把 `Integer` 换成 `int`，第一次就会打印 `0`。这容易让人误以为配置里填了零。下面是没有显式赋初值的实例字段在注入前的值。
+
+| 字段类型 | 注入前的值 |
+| --- | --- |
+| Integer | null |
+| int | 0 |
+| boolean | false |
+| String | null |
+
+构造方法里就要使用超时时间，可以把 `@Value` 放到构造参数上。下面用一个对照实验，看看 Spring 创建对象之前，怎么知道构造方法需要什么。
+
+## 对照实验　构造参数和字段同时标注 @Value
 
 启动时传入 `--refund.timeout=5000`。为了看清先后顺序，示例故意把同一项配置注入两次。每行先打印构造参数保存的值，再打印 Spring 注入的字段。
 
@@ -63,7 +107,9 @@ PaymentService -> 无 @Value
 
 ## 第二步　没写 @Autowired，为什么也能注入？
 
-「PaymentService 没有标记会自动当成 Bean 注入？」这里有两个动作。
+「PaymentService 没有标记会自动当成 Bean 注入？」先看支付服务怎么注册，再看退款服务怎么拿到它。
+
+> 构造方法声明了我需要什么依赖，Spring 容器负责提供已经注册的依赖。
 
 **先注册。** 教学示例在配置类中提供了下面的工厂方法。即使 `PaymentService` 类本身没写 `@Service`，容器也知道如何创建它。
 
@@ -133,4 +179,5 @@ field.set(service, 5000);
 
 配置值从哪里来，可以接着看[同一个订单服务，四个端口谁生效？](#/engineering/spring-config)。构造方法的选择和字段注入时机见 Spring 的[构造方法注入说明](https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired.html)及[注入处理器文档](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/beans/factory/annotation/AutowiredAnnotationBeanPostProcessor.html)。
 
+<!-- category Spring 属性配置 -->
 <!-- date 2026-12-22 -->

@@ -10,9 +10,11 @@ categories = {"concurrency":"数据库与并发", "payments":"支付与订单", 
 notes = []
 search = []
 dates = defaultdict(list)
-for folder, category in categories.items():
+for folder, default_category in categories.items():
     for file in sorted((root/folder).glob("*.md")):
         body = file.read_text(encoding="utf-8")
+        override = re.search(r"^<!-- category (.+?) -->$", body, re.M)
+        category = override.group(1) if override else default_category
         title = body.splitlines()[0].removeprefix("# ")
         number, label = title.split(" · ",1)
         quote = [x[2:] for x in body.splitlines() if x.startswith("> ")]
@@ -45,7 +47,7 @@ def cards(items):
 
 side = ['- [手记首页](./)','- [语录索引](quotes.md)','- [时间归档](archive.md)']
 quotes = ['# 技术语录','每条语录都附有使用场景和限制。点击标题，回到对应的案例。']
-for cat in categories.values():
+for cat in dict.fromkeys(n[1] for n in notes):
     side.extend(['',cat,''])
     quotes.append('## '+cat)
     for n,c,label,q,path,day,lab in notes:

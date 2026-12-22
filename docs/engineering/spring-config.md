@@ -139,4 +139,5 @@ application.yml      6000  ← 应用选择
 
 **这条经验有边界。** 假如把组件的文件移到家服项目里，改由家服团队在部署前一分钟更新，仍用 `@PropertySource` 加载，它也不会因此超过 `application.yml`。排查时要确认文件通过什么方式加载，再对照 [Spring Boot 的配置来源顺序](https://docs.spring.io/spring-boot/reference/features/external-config.html)。
 
+<!-- category Spring 属性配置 -->
 <!-- date 2026-12-22 -->

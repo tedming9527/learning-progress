@@ -4,9 +4,9 @@
 
 <span class="num">12.22　支付与订单</span>　<a href="#/payments/refund-exit">退款一直在处理中，谁来接手？</a>
 
-<span class="num">12.22　工程选型</span>　<a href="#/engineering/spring-config">同一个订单服务，四个端口谁生效？</a>
+<span class="num">12.22　Spring 属性配置</span>　<a href="#/engineering/spring-config">同一个订单服务，四个端口谁生效？</a>
 
-<span class="num">12.22　工程选型</span>　<a href="#/engineering/constructor-injection">Spring 创建对象之前，怎么知道构造方法需要什么？</a>
+<span class="num">12.22　Spring 属性配置</span>　<a href="#/engineering/constructor-injection">@Value 属性注入时机：为什么构造方法里读到 null？</a>
 
 <span class="num">12.21　工程选型</span>　<a href="#/engineering/status-zero">状态码应该避开 0 吗？</a>
 
