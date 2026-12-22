@@ -4,6 +4,8 @@
 
 <span class="num">12.22　支付与订单</span>　<a href="#/payments/refund-exit">退款一直在处理中，谁来接手？</a>
 
+<span class="num">12.22　工程选型</span>　<a href="#/engineering/spring-config">同一个订单服务，四个端口谁生效？</a>
+
 <span class="num">12.21　工程选型</span>　<a href="#/engineering/status-zero">状态码应该避开 0 吗？</a>
 
 <span class="num">12.21　工程选型</span>　<a href="#/engineering/refund-diff">退款请求防重，选 Hash 还是 JaVers？</a>
