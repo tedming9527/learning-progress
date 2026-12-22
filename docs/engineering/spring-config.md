@@ -95,4 +95,48 @@ ApplicationRunner showPort(Environment env,
 
 <details><summary>System.getenv 和 env.getProperty 还会读到相同的值吗？</summary><p>System.getenv("REFUND_TIMEOUT") 返回 null。env.getProperty("refund.timeout") 继续查配置文件，返回字符串 "3000"。直接读取环境变量的代码会错过项目里准备好的默认值。</p></details>
 
+## 为什么专门指定的文件，优先级还低于 application.yml？
+
+> 谁离实际部署越近，谁的配置通常就越优先。
+
+把这个记法用到公共支付组件上。商城、家服、物业共用同一个组件。组件作者希望接入方能直接用，又能按各自的业务需要调整退款超时。
+
+组件在 `payment-default.properties` 里写了 `refund.timeout=5000`，并用下面这段代码加载它。
+
+```java
+@Configuration
+@PropertySource("classpath:payment-default.properties")
+public class PaymentConfig {
+
+    @Value("${refund.timeout}")
+    private int timeout;
+}
+```
+
+家服系统在自己的 `application.yml` 中配置了 6000 毫秒。有人看到两个注解写在同一个类里，猜它会优先读指定文件。
+
+<details><summary>没有其他配置时，家服系统会用 5000 还是 6000？</summary><p>6000。@PropertySource 把文件加入当前 Spring 容器的 Environment。@Value 会从整个配置环境中取值。即使写在同一个类上，这两个注解也不会绑定到彼此。</p></details>
+
+| 应用 | 应用配置（毫秒） | 最终生效（毫秒） |
+| --- | --- | --- |
+| 商城 | 3000 | 3000 |
+| 家服 | 6000 | 6000 |
+| 物业 | 未设置 | 5000 |
+
+想象一下，如果组件指定的文件总能压过应用配置，三个系统都会用 5000。家服团队只想多等一秒，却没法直接在自己的配置文件里调整。用 React 来类比，组件定义了 `timeout = 5000` 的默认值，页面传入 `<Payment timeout={6000} />` 就能覆盖它。
+
+> 公共组件提供默认能力，业务应用保留配置的决定权，部署环境保留最终调整的能力。
+
+现在只改家服测试环境，加上 `REFUND_TIMEOUT=8000`。假设没有更高优先级的设置，重启后就能沿着这条路径排查。
+
+```text
+环境变量             8000  ← 本次命中
+    ↓ 未设置时
+application.yml      6000  ← 应用选择
+    ↓ 未设置时
+@PropertySource      5000  ← 组件默认值
+```
+
+**这条经验有边界。** 假如把组件的文件移到家服项目里，改由家服团队在部署前一分钟更新，仍用 `@PropertySource` 加载，它也不会因此超过 `application.yml`。排查时要确认文件通过什么方式加载，再对照 [Spring Boot 的配置来源顺序](https://docs.spring.io/spring-boot/reference/features/external-config.html)。
+
 <!-- date 2026-12-22 -->
