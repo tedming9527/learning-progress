@@ -19,6 +19,7 @@
 - [006　互斥与幂等](engineering/report.md)
 - [007　状态码应该避开 0 吗？](engineering/status-zero.md)
 - [008　退款请求防重，选 Hash 还是 JaVers？](engineering/refund-diff.md)
+- [014　Spring 线程池怎么统一管理，又让不同业务互不抢占？](engineering/thread-pools.md)
 
 Spring 属性配置
 
