@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 310" width="420" height="310" font-family="system-ui,sans-serif" font-size="17" text-anchor="middle" fill="#153537">
+<title>同一棵 InnoDB 索引树中，每一层各自连接相邻页</title>
+<defs>
+  <g id="pair" fill="#006e64">
+    <path d="M-23 -4 H21 M-21 4 H23" stroke="#006e64" stroke-width="2"/>
+    <path d="M23 -4 l-8 -5 v10z M-23 4 l8 -5 v10z"/>
+  </g>
+  <g id="leaf"><rect x="-21" y="-20" width="42" height="40" rx="7" fill="#ffdfa1"/></g>
+  <g id="node"><rect x="-38" y="-22" width="76" height="44" rx="9" fill="#007563"/></g>
+</defs>
+<rect width="420" height="310" rx="16" fill="#f1f7f4"/>
+<path d="M185 56 L76 122 M210 56 V122 M235 56 L344 122 M76 162 L43 222 M76 162 L109 222 M210 162 L177 222 M210 162 L243 222 M344 162 L311 222 M344 162 L377 222" stroke="#648681" stroke-width="2" fill="none"/>
+<rect x="150" y="17" width="120" height="42" rx="9" fill="#153537"/>
+<text x="210" y="45" fill="white">根页</text>
+<use href="#node" x="76" y="142"/><use href="#node" x="210" y="142"/><use href="#node" x="344" y="142"/>
+<g fill="white"><text x="76" y="148">页 A</text><text x="210" y="148">页 B</text><text x="344" y="148">页 C</text></g>
+<use href="#pair" transform="translate(143 142)"/><use href="#pair" transform="translate(277 142)"/>
+<use href="#leaf" x="43" y="242"/><use href="#leaf" x="109" y="242"/><use href="#leaf" x="177" y="242"/><use href="#leaf" x="243" y="242"/><use href="#leaf" x="311" y="242"/><use href="#leaf" x="377" y="242"/>
+<g font-size="16"><text x="43" y="248">1</text><text x="109" y="248">2</text><text x="177" y="248">3</text><text x="243" y="248">4</text><text x="311" y="248">5</text><text x="377" y="248">6</text></g>
+<use href="#pair" transform="translate(76 242) scale(.42 .7)"/><use href="#pair" transform="translate(143 242) scale(.42 .7)"/><use href="#pair" transform="translate(210 242) scale(.42 .7)"/><use href="#pair" transform="translate(277 242) scale(.42 .7)"/><use href="#pair" transform="translate(344 242) scale(.42 .7)"/>
+<circle cx="70" cy="288" r="7" fill="#007563"/><text x="131" y="294">非叶子页</text>
+<circle cx="247" cy="288" r="7" fill="#ffcf75"/><text x="296" y="294">叶子页</text>
+</svg>

@@ -22,7 +22,7 @@ SELECT * FROM refund_task WHERE id = 70;
 
 这个模型针对显式声明了主键的 MySQL InnoDB 表。没有显式主键时，InnoDB 会优先选取第一个所有列均为 NOT NULL 的唯一索引作为聚簇索引，没有合适的才生成隐藏行 ID。
 
-## 同一棵树，为什么还有一条链？
+## 同一棵树，为什么还要用链表？
 
 <img src="innodb-pages.svg" alt="根节点以 50 和 90 为分界。查 70 直达中间叶子页。查 30 到 100 则从左页的 30 开始向右遍历。" style="width:100%;max-width:640px;display:block;margin:1em auto">
 
@@ -38,6 +38,26 @@ ORDER BY id;
 ```
 
 > **树结构解决从哪里开始的问题，链表结构解决接下来往哪里走的问题。**
+
+### 非叶子页之间也有双向链表吗？
+
+有。把刚才的示意图换成一棵三层的 InnoDB B+ 树，就能看到两条独立的横向链。根页独占一层，没有相邻页。
+
+<img src="innodb-levels.svg" alt="根页指向非叶子页 A、B、C，三页双向连接。下一层的叶子页 1 到 6 串成另一条双向链。" style="width:100%;height:auto;max-width:580px;display:block;margin:1em auto">
+
+> **InnoDB 的 B+ 树，纵向通过子页指针组织层级，横向通过双向链表连接同层索引页。**
+
+从页 B 出发，向下能找到它负责的叶子页 3 和 4，向左、向右则能找到同层的 A 和 C。页头里的 `FIL_PAGE_PREV` 和 `FIL_PAGE_NEXT` 分别记录前后相邻页的页号。这里的相邻按索引键排序，页号可以不连续。
+
+**什么时候会从 B 横着走？** 假设删掉一批退款记录，底层几个叶子页发生合并。B 需要指向的子页少了，自己也可能变得很空。
+
+1. **寻找合并对象。** InnoDB 可以从 B 的页头直接拿到 A、C 的页号，检查相邻页能否容纳 B 的导航记录。是否合并还取决于剩余空间等条件。
+2. **调整同层连接。** 假设 B 可以并入 A，原来的 `A ⇄ B ⇄ C` 就变成 `A ⇄ C`。A 的后继改为 C，C 的前驱改为 A，父节点也要相应调整。非叶子页发生分裂时，也会把新页接入这一层的链表。
+3. **校验索引结构。** 索引校验程序可以沿同一层逐页检查。例如合并后从 A 向右到 C，再检查 C 的前驱是否指回 A，就能发现双向链接是否一致。
+
+日常按主键范围查询时，走到叶子层后就可以沿叶子页继续读。即使从页 2 跨到页 3，父节点从 A 换成 B，通常也无需回到上层走一遍 A 到 B。
+
+可对照 MySQL 的[页头指针定义](https://dev.mysql.com/doc/dev/mysql-server/latest/fil0types_8h.html)和 [InnoDB 索引维护源码](https://github.com/mysql/mysql-server/blob/8.4/storage/innobase/btr/btr0btr.cc)，搜索 `btr_compress` 和 `btr_validate_level`。
 
 ### 页 3 明明有空位，为什么插入 25 还要分裂？
 
