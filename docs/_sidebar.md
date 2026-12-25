@@ -22,6 +22,7 @@
 - [008　退款请求防重，选 Hash 还是 JaVers？](engineering/refund-diff.md)
 - [014　Spring 线程池怎么统一管理，又让不同业务互不抢占？](engineering/thread-pools.md)
 - [016　一笔 80 元的退款，要用上 Redis、MQ 和 Spring Retry 吗？](engineering/refund-design.md)
+- [017　一笔退款，怎么选 RabbitMQ 和 Kafka？](engineering/refund-mq.md)
 
 Spring 属性配置
 
