@@ -2,6 +2,8 @@
 
 ## 2026 年 12 月
 
+<span class="num">12.25　数据库与并发</span>　<a href="#/concurrency/innodb">InnoDB 把表数据存在哪？从主键查到 B+ 树的叶子页</a>
+
 <span class="num">12.24　工程选型</span>　<a href="#/engineering/thread-pools">Spring 线程池怎么统一管理，又让不同业务互不抢占？</a>
 
 <span class="num">12.22　支付与订单</span>　<a href="#/payments/refund-exit">退款一直在处理中，谁来接手？</a>

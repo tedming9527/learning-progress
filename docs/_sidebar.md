@@ -6,6 +6,7 @@
 
 - [001　MySQL 行锁与 Redis 锁](concurrency/locks.md)
 - [002　便利店里的 MVCC 与锁](concurrency/mvcc.md)
+- [015　InnoDB 把表数据存在哪？从主键查到 B+ 树的叶子页](concurrency/innodb.md)
 
 支付与订单
 
