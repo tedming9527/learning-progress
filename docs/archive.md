@@ -4,6 +4,8 @@
 
 <span class="num">12.30　支付与订单</span>　<a href="#/payments/refund-review">退款已成功，为什么还要加核查状态？</a>
 
+<span class="num">12.30　云部署与运维</span>　<a href="#/engineering/pod-placement">8 个 Pod 怎么分到 3 台服务器上？</a>
+
 <span class="num">12.25　数据库与并发</span>　<a href="#/concurrency/innodb">InnoDB 把表数据存在哪？从主键查到 B+ 树的叶子页</a>
 
 <span class="num">12.25　工程选型</span>　<a href="#/engineering/refund-design">一笔 80 元的退款，要用上 Redis、MQ 和 Spring Retry 吗？</a>
