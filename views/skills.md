@@ -10,14 +10,15 @@
 
 | 能力 | Spring练习项目 | 家服项目 |
 | --- | --- | --- |
-| 后端 / 事务 / 回滚边界 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) → [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-payment.md) → [提示下实操](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-28-01-claim.md) |
+| 后端 / 事务 / 回滚边界 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) → [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-payment.md) → [提示下实操](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-28-01-claim.md) → [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-29-02-partial-refund.md) |
 | 后端 / 可观测性 / 监控范围 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
-| 后端 / 外部对接 / 可靠任务 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) → [提示下实操](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-28-01-claim.md) |
+| 后端 / 外部对接 / 可靠任务 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) → [提示下实操](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-28-01-claim.md) → [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-29-01-refund-query.md) |
 | 后端 / 外部对接 / 超时结果核实 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
 | 后端 / 外部对接 / 超时配置 |  | [听过讲解](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-21-OkHttp%E8%B6%85%E6%97%B6.md) |
 | 后端 / 外部对接 / 通知幂等 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-payment.md) → [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
 | 后端 / 并发控制 / 唯一性 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) → [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
 | 后端 / 并发控制 / 条件更新 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) → [写过片段](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-payment.md) → [写过片段](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
+| 后端 / 并发控制 / 限制累计退款金额 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-29-02-partial-refund.md) |
 | 后端 / 异常处理 / 异常传播 |  | [写过片段](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
 | 后端 / 技术选型 / 任务调度 |  | [听过讲解](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) |
 | 后端 / 技术选型 / 并发控制 |  | [推演](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) |
@@ -43,6 +44,7 @@
 
 | 日期 | 练习 | 项目 | 技术 | 本人表现 | 跨项目验证 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-29 | [多次部分退款的额度控制](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-29-02-partial-refund.md) | 家服项目 | MySQL | 推演 | - |
 | 2026-12-28 | [两个实例争领同一笔退款任务](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-28-01-claim.md) | 家服项目 | MySQL、InnoDB | 提示下实操 | - |
 | 2026-12-18 | [支付防重与订单建模](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-payment.md) | 家服项目 | Spring、关系数据库 | 推演 | - |
 | 2026-12-18 | [抽奖扣库存与发放任务](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) | 家服项目 | Spring、MySQL | 推演 | - |
@@ -57,6 +59,7 @@
 
 | 日期 | 练习 | 项目 | 技术 | 本人表现 | 跨项目验证 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-29 | [接管后如何核实退款结果](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-29-01-refund-query.md) | 家服项目 | 渠道查单 | 推演 | - |
 | 2026-12-28 | [两个实例争领同一笔退款任务](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-28-01-claim.md) | 家服项目 | MySQL、租约 | 提示下实操 | - |
 | 2026-12-18 | [抽奖扣库存与发放任务](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) | 家服项目 | SQL、Spring | 推演 | - |
 
@@ -93,6 +96,12 @@
 | 2026-12-18 | [支付单和渠道交易的基数](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-%E7%BB%AD01-payment-model.md) | 家服项目 | SQL | 写过片段 | - |
 | 2026-12-18 | [支付防重与订单建模](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-payment.md) | 家服项目 | SQL | 写过片段 | - |
 | 2026-12-18 | [抽奖扣库存与发放任务](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-18-draw.md) | 家服项目 | SQL、MySQL | 推演 | - |
+
+## 后端 / 并发控制 / 限制累计退款金额
+
+| 日期 | 练习 | 项目 | 技术 | 本人表现 | 跨项目验证 |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-29 | [多次部分退款的额度控制](../evidence/%E5%AE%B6%E6%9C%8D%E9%A1%B9%E7%9B%AE/2026-12-29-02-partial-refund.md) | 家服项目 | MySQL | 推演 | - |
 
 ## 后端 / 异常处理 / 异常传播
 
