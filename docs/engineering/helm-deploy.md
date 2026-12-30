@@ -134,6 +134,71 @@ Helm 读取连接配置
 
 > 你负责描述期望状态，Kubernetes 负责让实际状态不断逼近期望状态。
 
+## 回滚就是重新部署吗？
+
+可以这样理解。假设订单服务从 v1 升级到 v2，发布已经完成，8 个 Pod 都在跑 v2，随后发现订单金额显示错误。现在要恢复 v1。
+
+> 回滚应用，就是重新声明一个历史版本的期望状态，让 Kubernetes 再次向它靠拢。
+
+### 先看清两个版本号
+
+在这个例子里，Helm 发布名叫 orders，命名空间叫 demo。先查这次发布的历史。
+
+```bash
+helm history orders -n demo
+```
+
+**Revision 是 Helm 的发布编号，Tag 是镜像标签。** 下表把发布历史与各次资源清单里的镜像对应起来看。镜像列是为了讲解补上的，不能用 history 中的 APP VERSION 代替实际镜像引用。
+
+| Revision | 镜像 | 发生了什么 |
+| --- | --- | --- |
+| 10 | orders:v1 | 上一次稳定发布 |
+| 11 | orders:v2 | 当前版本，金额显示错误 |
+
+<details><summary>想恢复 v1，回滚命令该填 1、10 还是 11？</summary><p>填 10。Helm 用发布编号找到那次保存的资源清单和配置。即使镜像标签是 v1，发布编号也可以是 10。执行前先确认目标集群、命名空间和历史版本。</p></details>
+
+以下是演示命令，执行会修改目标环境。
+
+```bash
+helm rollback orders 10 -n demo --wait
+```
+
+### 从点击回滚到旧版重新接流量
+
+```text
+发布 10   v1   稳定版本
+    ↓ 升级
+发布 11   v2   发现问题
+    ↓ 回滚到发布 10
+发布 12   v1   新增一条发布记录
+```
+
+**Helm 做什么？** 它读取第 10 次发布保存的清单，以它为目标更新集群里的资源。第 11 次发布的历史仍然保留。只重启当前 v2 的 Pod，启动的通常还是 v2。
+
+**Kubernetes 做什么？** 本例中 Deployment 的 Pod 模板从 v2 改回 v1。控制器按滚动更新策略增加 v1 副本、减少 v2 副本。节点按需拉取旧镜像，启动容器并检查就绪情况。恢复的是旧版应用，新建的 Pod 可以有新的名字和 IP。
+
+**哪些步骤可以跳过？** 通常无需回退 Git 分支、重新跑 Maven 或构建镜像。前提是历史记录还在，镜像引用仍能取得原来的内容。若把同一个 latest 标签反复覆盖，即使恢复旧清单，也可能拿到新版镜像。关键版本可以固定镜像摘要。
+
+### 用前端发布来类比
+
+想象一次前端发布把页面引用从 <code>app.a1.js</code> 换成了 <code>app.b2.js</code>。出问题后，把入口页切回引用 <code>app.a1.js</code> 的版本，只要旧文件还在，就不必重新打包。
+
+这里入口页对应部署清单，带内容哈希的 JS 文件对应不可变的镜像版本。类比的边界在于，浏览器重新加载页面即可使用旧文件，而集群还需要把运行中的应用副本逐步替换掉。
+
+### 应用回滚了，订单数据呢？
+
+<details><summary>v2 已把一笔 100 元的订单错写成 10 元。回滚后这笔订单会自动恢复吗？</summary><p>不会。旧版代码可以修正后续写入，已经提交的数据库记录仍是 10 元。需要单独核对原始订单和支付流水，再按纠错流程处理。若 v2 改了表结构，还得先确认 v1 能否使用当前数据库。</p></details>
+
+学过的数据库事务回滚能撤销尚未提交的写入。Helm 回滚处理的是应用发布记录，两者的作用范围不同。
+
+### 发布失败会自动回滚吗？
+
+看流水线的实际参数。示例中的 <code>--wait</code> 让 Helm 等待资源就绪，<code>--timeout 15m</code> 设置等待超时，<code>--cleanup-on-fail</code> 允许在升级失败时清理本次新建的资源。**仅凭这三项，不能认定应用会自动切回 v1。** 还要看 Helm 版本、是否启用失败回滚，以及流水线是否另有回滚步骤。
+
+验证恢复结果时，先看发布历史，再看 Deployment 的镜像和可用副本数，最后重查那笔订单，核对用户看见的金额。
+
+[Helm 发布历史](https://helm.sh/docs/helm/helm_history/) · [Helm 回滚命令](https://helm.sh/docs/helm/helm_rollback/)
+
 延伸阅读 · [Helm 升级参数](https://helm.sh/docs/helm/helm_upgrade/) · [用 kubeconfig 组织集群访问](https://kubernetes.io/zh-cn/docs/concepts/configuration/organize-cluster-access-kubeconfig/) · [Deployment 如何管理副本](https://kubernetes.io/zh-cn/docs/concepts/workloads/controllers/deployment/)
 <!-- category 云部署与运维 -->
 <!-- date 2026-12-30 -->
