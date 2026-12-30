@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 416" font-family="system-ui,sans-serif" text-anchor="middle" fill="#153c39" font-size="16">
+<title>镜像与部署要求的两条路径</title>
+<defs><marker id="a" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3"><path d="M0 0L6 3 0 6" fill="#257668"/></marker><marker id="b" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3"><path d="M0 0L6 3 0 6" fill="#365d9a"/></marker></defs>
+<rect width="420" height="416" rx="14" fill="#f3f7f5"/>
+<rect x="14" y="14" width="392" height="92" rx="11" fill="#153c39"/>
+<text x="210" y="42" fill="#fff">GitHub Actions · Runner 执行任务</text>
+<rect x="24" y="56" width="177" height="36" rx="6" fill="#d2f2e5"/><text x="112" y="80">Docker 构建镜像</text>
+<rect x="219" y="56" width="177" height="36" rx="6" fill="#dce9ff"/><text x="307" y="80">Helm 渲染配置</text>
+<path d="M112 106V167" stroke="#257668" stroke-width="2" marker-end="url(#a)"/>
+<path d="M307 106V167" stroke="#365d9a" stroke-width="2" marker-end="url(#b)"/>
+<text x="65" y="138" fill="#257668">推送</text><text x="351" y="138" fill="#365d9a">提交</text>
+<rect x="14" y="173" width="182" height="88" rx="10" fill="#d2f2e5" stroke="#529889"/>
+<text x="105" y="203" font-weight="600">镜像仓库</text><text x="105" y="234" font-size="15">Java 环境 + JAR</text>
+<rect x="215" y="173" width="191" height="88" rx="10" fill="#dce9ff" stroke="#7997bd"/>
+<text x="310" y="203" font-weight="600">Kubernetes API</text><text x="310" y="234" font-size="15">镜像地址 + 8 个副本</text>
+<path d="M105 261V330" stroke="#257668" stroke-width="2" marker-end="url(#a)"/>
+<path d="M310 261V330" stroke="#365d9a" stroke-width="2" marker-end="url(#b)"/>
+<text x="59" y="295" fill="#257668" font-size="14">按需拉取</text><text x="357" y="288" fill="#365d9a" font-size="14">创建并</text><text x="357" y="308" fill="#365d9a" font-size="14">调度 Pod</text>
+<rect x="14" y="336" width="392" height="65" rx="10" fill="#fff" stroke="#92aea7"/>
+<text x="210" y="360" font-weight="600">工作节点</text><text x="210" y="386" font-size="15">容器运行时启动容器，执行 Java 命令</text>
+</svg>
