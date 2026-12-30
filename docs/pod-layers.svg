@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 384" font-family="system-ui,sans-serif" font-size="16" fill="#173f40">
+<title>从 Kubernetes 集群逐层放大到单个业务实例</title>
+<rect x="1" y="1" width="418" height="382" rx="17" fill="#f3f7f5" stroke="#97bdb4"/>
+<text x="16" y="28" font-weight="600">集群</text><text x="402" y="28" text-anchor="end">统一调度工作节点</text>
+<rect x="13" y="42" width="394" height="328" rx="13" fill="#e0f1eb" stroke="#448577" stroke-dasharray="5 4"/>
+<text x="27" y="68" font-weight="600">节点池</text><text x="393" y="68" text-anchor="end">按配置和管理策略分组</text>
+<rect x="26" y="83" width="368" height="245" rx="11" fill="#fff" stroke="#72aa9e"/>
+<text x="40" y="109" font-weight="600">工作节点 A</text><text x="379" y="109" text-anchor="end">一台云服务器</text>
+<rect x="39" y="123" width="342" height="158" rx="9" fill="#e5effa" stroke="#90acc7"/>
+<text x="53" y="149" font-weight="600">Pod 1</text><text x="367" y="149" text-anchor="end">整体调度到节点 A</text>
+<rect x="52" y="162" width="316" height="72" rx="7" fill="#143638"/>
+<text x="65" y="187" fill="#fff">业务容器</text>
+<rect x="64" y="196" width="292" height="28" rx="5" fill="#ffdc9c"/>
+<text x="210" y="216" text-anchor="middle">JVM 中的一份 Java 应用实例</text>
+<text x="210" y="263" text-anchor="middle">可选的辅助容器 · 例如日志采集</text>
+<text x="210" y="311" text-anchor="middle">同一台机器上还可运行 Pod 2、Pod 3</text>
+<text x="210" y="355" text-anchor="middle">同一池内还有工作节点 B、C</text>
+</svg>

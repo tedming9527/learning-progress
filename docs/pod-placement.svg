@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 370" font-family="system-ui, sans-serif" fill="#153b3a">
+<title>8 个副本在 3 个工作节点上的一种分布</title>
+<defs>
+<g id="node">
+<rect width="116" height="182" rx="10" fill="#fff" stroke="#91b8ad"/>
+<path d="M13 37H103" stroke="#c2dad4"/>
+</g>
+<g id="pod"><rect width="94" height="35" fill="#d8efe6" rx="7"/><circle cx="13" cy="17.5" r="4" fill="#177660"/></g>
+</defs>
+<rect x="1" y="1" width="418" height="368" rx="17" fill="#f1f7f3" stroke="#97bdb4"/>
+<text x="16" y="27" font-size="16" font-weight="600">Kubernetes 集群</text>
+<text x="402" y="27" text-anchor="end" font-size="15">示例分布</text>
+<rect x="99" y="42" width="222" height="38" rx="9" fill="#153b3a"/>
+<g text-anchor="middle" font-size="16">
+<text x="210" y="67" fill="#fff">调度器 · 逐个选择节点</text>
+<path d="M210 80V115M76 115V96H344V115" fill="none" stroke="#377668" stroke-width="1.6"/>
+<path d="M70 111h12l-6 7zM204 111h12l-6 7zM338 111h12l-6 7z" fill="#377668"/>
+<rect x="8" y="122" width="404" height="232" rx="12" fill="#e1efea" stroke="#66998a" stroke-dasharray="5 4"/>
+<use href="#node" x="18" y="132"/><use href="#node" x="152" y="132"/><use href="#node" x="286" y="132"/>
+<text x="76" y="157">节点 A</text><text x="210" y="157">节点 B</text><text x="344" y="157">节点 C</text>
+<use href="#pod" x="29" y="178"/><use href="#pod" x="29" y="222"/><use href="#pod" x="29" y="266"/>
+<use href="#pod" x="163" y="178"/><use href="#pod" x="163" y="222"/><use href="#pod" x="163" y="266"/>
+<use href="#pod" x="297" y="178"/>
+<text x="81" y="201">Pod 1</text><text x="81" y="245">Pod 2</text><text x="81" y="289">Pod 3</text>
+<text x="215" y="201">Pod 4</text><text x="215" y="245">Pod 5</text><text x="215" y="289">Pod 6</text>
+<text x="349" y="201">Pod 7</text>
+<rect x="297" y="222" width="94" height="35" rx="7" fill="#ffd492"/><text x="344" y="245" font-weight="600">＋ Pod 8</text>
+<text x="210" y="340">同一节点池 · 3 台云服务器</text></g>
+</svg>
