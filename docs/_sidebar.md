@@ -35,3 +35,4 @@ Spring 属性配置
 云部署与运维
 
 - [019　8 个 Pod 怎么分到 3 台服务器上？](engineering/pod-placement.md)
+- [020　Helm 部署完，构建机关了，谁来补齐 8 个 Pod？](engineering/helm-deploy.md)
